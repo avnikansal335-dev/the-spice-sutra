@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: the-spice-sutra
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: spice-sutra-db
+          property: connectionString
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: PGSSLMODE
+        value: disable
+databases:
+  - name: spice-sutra-db
+    plan: basic-256mb
+    region: singapore
+    databaseName: spice_sutra
+    user: spice_sutra
+    ipAllowList: []

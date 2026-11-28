@@ -1,0 +1,2307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#5A1827" />
+    <meta
+      name="description"
+      content="The Spice Sutra — heirloom Indian recipes, slow-simmered curries and clay-oven specialties. Explore the menu and plan your table."
+    />
+    <title>The Spice Sutra · Heirloom Recipes, Contemporary Soul</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tailwind.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%235A1827%27/%3E%3Ctext x=%2720%27 y=%2729%27 text-anchor=%27middle%27 font-size=%2728%27 fill=%27%23FAF7F2%27%3ES%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --wine: #5a1827;
+        --gold: #d97706;
+        --ivory: #faf7f2;
+        --ink: #1f2937;
+        --muted: #6c655f;
+        --line: #e7dfd4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 110px;
+      }
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--ink);
+        font-family: Inter, sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 500;
+        line-height: 1.16;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button,
+      a,
+      input,
+      select,
+      textarea {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+      ::selection {
+        background: #e7c199;
+        color: var(--wine);
+      }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 5px;
+      }
+      img {
+        display: block;
+        width: 100%;
+        object-fit: cover;
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+      .wrap {
+        max-width: 1240px;
+        padding: 0 40px;
+        margin: auto;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 25px;
+        border: 1px solid var(--wine);
+        background: var(--wine);
+        color: white;
+        border-radius: 6px;
+        font-weight: 550;
+        font-size: 14px;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .btn:hover {
+        background: #77263a;
+        transform: translateY(-2px);
+      }
+      .btn.secondary {
+        background: transparent;
+        color: var(--wine);
+      }
+      .btn.secondary:hover {
+        background: #f1e5df;
+      }
+      .btn.pill {
+        border-radius: 40px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .section {
+        padding: 90px 0;
+      }
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 32px;
+      }
+      h2 {
+        font-size: 43px;
+        color: var(--wine);
+        letter-spacing: -1px;
+      }
+      .section-head p {
+        margin-top: 15px;
+      }
+      .section-head > a {
+        font-size: 14px;
+        color: var(--wine);
+        border-bottom: 1px solid var(--wine);
+        white-space: nowrap;
+      }
+      .header {
+        height: 93px;
+        background: var(--ivory);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 30;
+      }
+      .header-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+      }
+      .brand {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        color: var(--wine);
+        flex-shrink: 0;
+      }
+      .brand > svg {
+        width: 43px;
+        height: 48px;
+      }
+      .brand-name {
+        font-family: "Playfair Display", serif;
+        font-size: 25px;
+        line-height: 1.2;
+      }
+      .brand small {
+        display: block;
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-top: 5px;
+      }
+      .nav {
+        display: flex;
+        gap: 23px;
+        font-size: 12px;
+        font-weight: 550;
+      }
+      .nav a:hover {
+        color: var(--gold);
+      }
+      .header-actions {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      .phone {
+        font-size: 12px;
+        display: flex;
+        gap: 7px;
+        align-items: center;
+      }
+      .header .btn {
+        font-size: 12px;
+        padding: 11px 18px;
+      }
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: 0;
+        color: var(--wine);
+      }
+      .hero {
+        padding: 60px 0 56px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+      .hero-copy {
+        padding: 16px 0;
+      }
+      .hero h1 {
+        font-size: 65px;
+        letter-spacing: -2.1px;
+        line-height: 1.12;
+        color: var(--wine);
+        max-width: 560px;
+      }
+      .hero h1 em {
+        color: #ad651c;
+        font-weight: 400;
+      }
+      .hero-copy > p {
+        font-size: 15px;
+        line-height: 1.9;
+        max-width: 475px;
+        margin: 25px 0 29px;
+        color: var(--muted);
+      }
+      .hero-ctas {
+        display: flex;
+        gap: 14px;
+      }
+      .hero-photo {
+        position: relative;
+      }
+      .hero-photo > img {
+        height: 510px;
+        border-radius: 180px 180px 8px 8px;
+        object-position: center;
+      }
+      .image-caption {
+        position: absolute;
+        bottom: 22px;
+        left: 22px;
+        right: 22px;
+        background: #fff9ef;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border-radius: 5px;
+        box-shadow: 0 6px 24px #28160e14;
+      }
+      .image-caption strong {
+        font-family: "Playfair Display";
+        font-weight: 500;
+        font-size: 20px;
+        color: var(--wine);
+      }
+      .image-caption small {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        margin-top: 4px;
+        color: var(--muted);
+      }
+      .image-caption .price {
+        font-size: 19px;
+        color: var(--wine);
+      }
+      .seal {
+        position: absolute;
+        right: -15px;
+        top: 28px;
+        width: 95px;
+        height: 95px;
+        background: var(--wine);
+        color: #f5dfbd;
+        border: 5px double #eac792;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 11px;
+        line-height: 1.6;
+        transform: rotate(12deg);
+        letter-spacing: 1px;
+      }
+      .hero-rating {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 33px;
+        font-size: 12px;
+      }
+      .stars {
+        color: #ac610c;
+        letter-spacing: 3px;
+      }
+      .rating-divider {
+        height: 27px;
+        width: 1px;
+        background: var(--line);
+      }
+      .trust {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 22px 0;
+      }
+      .trust-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        font-size: 12px;
+        letter-spacing: 0.3px;
+      }
+      .trust-inner span {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .trust-inner svg {
+        color: #986132;
+      }
+      .ornament {
+        color: var(--gold);
+      }
+      .tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 30px 0 34px;
+      }
+      .tab {
+        padding: 10px 19px;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+        transition: 0.2s;
+      }
+      .tab[aria-pressed="true"] {
+        background: var(--wine);
+        color: white;
+        border-color: var(--wine);
+      }
+      .tab:hover {
+        border-color: var(--wine);
+      }
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 27px;
+      }
+      .dish {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        overflow: hidden;
+        transition: box-shadow 0.25s;
+      }
+      .dish:hover {
+        box-shadow: 0 10px 30px #5a18270c;
+      }
+      .dish-photo {
+        height: 221px;
+        position: relative;
+        overflow: hidden;
+      }
+      .dish-photo img {
+        height: 100%;
+        transition: transform 0.6s;
+      }
+      .dish:hover img {
+        transform: scale(1.035);
+      }
+      .recommend {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        background: #fff8e9;
+        padding: 4px 10px;
+        border-radius: 3px;
+        font-size: 10px;
+        letter-spacing: 0.6px;
+        color: var(--wine);
+      }
+      .dish-body {
+        padding: 22px;
+      }
+      .diet {
+        font-size: 10px;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #4b5e39;
+        margin-bottom: 10px;
+      }
+      .diet i {
+        width: 11px;
+        height: 11px;
+        border: 1px solid currentColor;
+        padding: 2px;
+        display: inline-flex;
+      }
+      .diet i:after {
+        content: "";
+        background: currentColor;
+        display: block;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+      }
+      .diet.nonveg {
+        color: #9c3c2e;
+      }
+      .dish h3 {
+        font-size: 22px;
+        color: var(--wine);
+        min-height: 51px;
+      }
+      .dish p {
+        font-size: 13px;
+        line-height: 1.8;
+        color: var(--muted);
+        margin-top: 11px;
+        min-height: 70px;
+      }
+      .dish-bottom {
+        border-top: 1px solid #eee7df;
+        padding-top: 17px;
+        margin-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .dish-bottom strong {
+        font-size: 18px;
+        font-weight: 550;
+      }
+      .add {
+        border: 1px solid #d5bfc3;
+        border-radius: 5px;
+        background: white;
+        color: var(--wine);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 12px;
+      }
+      .add:hover {
+        background: var(--wine);
+        color: white;
+      }
+      .menu-note {
+        text-align: center;
+        font-size: 12px;
+        margin-top: 25px;
+        color: var(--muted);
+      }
+      .story {
+        background: #f0e9df;
+        padding: 75px 0;
+      }
+      .story-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .story-image {
+        position: relative;
+      }
+      .story-image img {
+        height: 475px;
+        border-radius: 7px;
+        object-position: center;
+      }
+      .story-image > span {
+        position: absolute;
+        bottom: 22px;
+        left: 24px;
+        color: white;
+        font-family: "Playfair Display";
+        font-size: 20px;
+        text-shadow: 0 2px 5px #000;
+      }
+      .story-copy h2 {
+        font-size: 47px;
+      }
+      .story-copy p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.9;
+        margin-top: 23px;
+      }
+      .story-copy blockquote {
+        font-family: "Playfair Display";
+        color: var(--wine);
+        font-size: 24px;
+        font-style: italic;
+        margin: 26px 0;
+      }
+      .story-signature {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        font-size: 12px;
+      }
+      .story-signature svg {
+        width: 35px;
+        height: 35px;
+        color: var(--gold);
+      }
+      .story-signature strong {
+        display: block;
+        font-size: 14px;
+        color: var(--wine);
+      }
+      .ambiance {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        align-items: center;
+        gap: 70px;
+        margin-top: 85px;
+      }
+      .ambiance img {
+        height: 280px;
+        border-radius: 7px;
+      }
+      .ambiance h2 {
+        font-size: 38px;
+      }
+      .ambiance p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 18px;
+      }
+      .reservation {
+        background: var(--wine);
+        color: #f7e8d9;
+        padding: 75px 0;
+      }
+      .reserve-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .reservation h2 {
+        color: #fff8ee;
+        font-size: 49px;
+      }
+      .reservation .intro {
+        font-size: 14px;
+        color: #e0c5c5;
+        line-height: 1.9;
+        margin: 23px 0 32px;
+      }
+      .hours {
+        border-top: 1px solid #88515b;
+        padding-top: 25px;
+        font-size: 13px;
+      }
+      .hours div {
+        display: flex;
+        justify-content: space-between;
+        max-width: 310px;
+        margin-top: 8px;
+      }
+      .hours strong {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 10px;
+        color: #fff8ee;
+      }
+      .reservation form {
+        background: var(--ivory);
+        color: var(--ink);
+        padding: 30px;
+        border-radius: 8px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .form-grid label {
+        font-size: 12px;
+        font-weight: 550;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ddd2c8;
+        background: white;
+        color: var(--ink);
+        border-radius: 4px;
+        font-size: 13px;
+        min-height: 43px;
+        caret-color: var(--wine);
+      }
+      select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235A1827' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 30px;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 70px;
+      }
+      .form-note {
+        font-size: 11px;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 12px;
+      }
+      .form-result {
+        padding: 14px;
+        background: #e9efdf;
+        color: #334526;
+        font-size: 14px;
+        margin-top: 15px;
+        border-radius: 4px;
+      }
+      .review-head {
+        text-align: center;
+      }
+      .review-head p {
+        font-size: 14px;
+        margin-top: 16px;
+      }
+      .reviews {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 34px;
+        margin-top: 40px;
+      }
+      .review {
+        padding: 25px 0;
+        border-top: 1px solid #cdbfad;
+      }
+      .review blockquote {
+        font-family: "Playfair Display";
+        font-size: 21px;
+        line-height: 1.6;
+        margin: 18px 0 22px;
+        color: var(--wine);
+      }
+      .review cite {
+        font-size: 12px;
+        font-style: normal;
+        color: var(--muted);
+      }
+      .press {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 50px;
+        padding-top: 35px;
+        margin-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--wine);
+      }
+      .press span {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .press strong {
+        font-family: Georgia, serif;
+        font-size: 21px;
+        font-weight: 400;
+      }
+      .press small {
+        display: block;
+        font-size: 10px;
+        font-family: Inter;
+        text-align: center;
+        letter-spacing: 1px;
+      }
+      .footer {
+        background: #eee8df;
+        padding: 55px 0 20px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr;
+        gap: 50px;
+      }
+      .footer p {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 16px 0;
+      }
+      .footer h3 {
+        font-family: Inter;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--wine);
+        margin-bottom: 18px;
+      }
+      .footer a:hover {
+        text-decoration: underline;
+      }
+      .footer-links {
+        display: flex;
+        gap: 20px;
+        font-size: 12px;
+        color: var(--wine);
+      }
+      .footer-bottom {
+        border-top: 1px solid #d6ccc0;
+        margin-top: 36px;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        color: var(--muted);
+        gap: 20px;
+      }
+      .cart-trigger {
+        position: fixed;
+        bottom: 22px;
+        right: 24px;
+        z-index: 35;
+        box-shadow: 0 6px 25px #3f17262b;
+      }
+      .cart-panel {
+        position: fixed;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: min(450px, 100%);
+        background: var(--ivory);
+        z-index: 60;
+        padding: 30px;
+        box-shadow: -10px 0 40px #0002;
+        overflow: auto;
+      }
+      .cart-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 20px;
+      }
+      .cart-top h2 {
+        font-size: 30px;
+      }
+      .close {
+        background: none;
+        border: 0;
+        padding: 8px;
+      }
+      .cart-row {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .cart-row img {
+        width: 68px;
+        height: 68px;
+        border-radius: 6px;
+      }
+      .cart-row h3 {
+        font-size: 17px;
+      }
+      .cart-row p {
+        font-size: 13px;
+      }
+      .qty {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-top: 9px;
+        font-size: 13px;
+      }
+      .qty button {
+        width: 27px;
+        height: 27px;
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 3px;
+      }
+      .cart-total {
+        display: flex;
+        justify-content: space-between;
+        margin: 25px 0;
+        font-weight: 600;
+      }
+      .cart-panel .btn {
+        width: 100%;
+      }
+      .cart-panel > p {
+        font-size: 12px;
+        margin-top: 18px;
+        color: var(--muted);
+      }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: #20101466;
+        z-index: 50;
+      }
+      .toast {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--wine);
+        color: white;
+        padding: 13px 23px;
+        border-radius: 6px;
+        z-index: 70;
+        font-size: 13px;
+        box-shadow: 0 4px 20px #0002;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .demo-label {
+        font-size: 10px;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 30px;
+      }
+      .hero-photo {
+        animation: reveal 0.9s ease-out;
+      }
+      @keyframes reveal {
+        from {
+          clip-path: inset(0 0 8% 0 round 180px 180px 8px 8px);
+        }
+        to {
+          clip-path: inset(0 round 180px 180px 8px 8px);
+        }
+      }
+      @media (min-width: 1400px) {
+        .wrap {
+          max-width: 1320px;
+        }
+        .hero h1 {
+          font-size: 73px;
+        }
+        .hero-photo > img {
+          height: 550px;
+        }
+        .hero-grid {
+          gap: 80px;
+        }
+        .nav {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 1100px) {
+        .phone {
+          display: none;
+        }
+        .nav {
+          gap: 15px;
+        }
+        .hero h1 {
+          font-size: 55px;
+        }
+        .hero-grid {
+          gap: 30px;
+        }
+        .hero-photo > img {
+          height: 480px;
+        }
+        .story-grid,
+        .reserve-grid {
+          gap: 40px;
+        }
+        .dish-body {
+          padding: 18px;
+        }
+        .dish h3 {
+          font-size: 20px;
+        }
+      }
+      @media (max-width: 800px) {
+        .wrap {
+          padding: 0 24px;
+        }
+        .header {
+          height: 78px;
+        }
+        .brand-name {
+          font-size: 22px;
+        }
+        .brand small {
+          font-size: 8px;
+          letter-spacing: 1.5px;
+        }
+        .brand > svg {
+          width: 34px;
+        }
+        .nav {
+          display: none;
+          position: absolute;
+          top: 78px;
+          left: 0;
+          right: 0;
+          padding: 25px;
+          background: var(--ivory);
+          border-bottom: 1px solid var(--line);
+          flex-direction: column;
+          font-size: 16px;
+        }
+        .nav.open {
+          display: flex;
+        }
+        .menu-toggle {
+          display: block;
+        }
+        .header-actions {
+          gap: 13px;
+        }
+        .header .btn {
+          font-size: 11px;
+          padding: 9px 13px;
+        }
+        .hero {
+          padding: 38px 0;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 25px;
+        }
+        .hero h1 {
+          font-size: 43px;
+          letter-spacing: -1.4px;
+        }
+        .hero-copy > p {
+          font-size: 13px;
+        }
+        .hero-ctas {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .hero-ctas .btn {
+          padding: 11px 15px;
+          font-size: 12px;
+        }
+        .hero-photo > img {
+          height: 420px;
+        }
+        .image-caption {
+          left: 12px;
+          right: 12px;
+          padding: 12px;
+        }
+        .image-caption strong {
+          font-size: 15px;
+        }
+        .image-caption small {
+          font-size: 9px;
+        }
+        .seal {
+          width: 75px;
+          height: 75px;
+          font-size: 9px;
+          right: -9px;
+        }
+        .hero-rating {
+          flex-wrap: wrap;
+          font-size: 10px;
+          gap: 7px;
+        }
+        .trust-inner {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 15px 30px;
+        }
+        .trust-inner span {
+          font-size: 11px;
+        }
+        .ornament {
+          display: none !important;
+        }
+        .section {
+          padding: 60px 0;
+        }
+        .menu-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+        .story-grid {
+          gap: 30px;
+        }
+        .story-copy h2 {
+          font-size: 36px;
+        }
+        .story-image img {
+          height: 470px;
+        }
+        .reserve-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+        .reserve-copy {
+          max-width: 550px;
+        }
+        .reservation h2 {
+          font-size: 42px;
+        }
+        .hours {
+          display: none;
+        }
+        .reservation .intro {
+          margin-bottom: 0;
+        }
+        .ambiance {
+          gap: 30px;
+        }
+        .ambiance h2 {
+          font-size: 30px;
+        }
+        .reviews {
+          gap: 20px;
+        }
+        .review blockquote {
+          font-size: 18px;
+        }
+        .footer-grid {
+          gap: 30px;
+        }
+        .section-head h2 {
+          font-size: 38px;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 0 20px;
+        }
+        .header .btn {
+          display: none;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .hero-copy {
+          padding: 5px 0;
+        }
+        .hero h1 {
+          font-size: 49px;
+          max-width: 400px;
+        }
+        .hero-copy > p {
+          font-size: 14px;
+          margin: 20px 0 24px;
+        }
+        .hero-ctas .btn {
+          padding: 12px 22px;
+          font-size: 13px;
+        }
+        .hero-photo {
+          margin: 0 8px;
+        }
+        .hero-photo > img {
+          height: 380px;
+          border-radius: 150px 150px 6px 6px;
+        }
+        .image-caption {
+          padding: 15px;
+        }
+        .image-caption strong {
+          font-size: 18px;
+        }
+        .hero-rating {
+          font-size: 11px;
+          margin-top: 23px;
+        }
+        .seal {
+          top: 15px;
+          right: -7px;
+          width: 84px;
+          height: 84px;
+          font-size: 10px;
+        }
+        .trust-inner {
+          justify-content: start;
+          gap: 15px 20px;
+        }
+        .trust-inner span {
+          width: calc(50% - 10px);
+          font-size: 10px;
+          gap: 7px;
+        }
+        .trust-inner svg {
+          width: 16px;
+        }
+        .section-head {
+          align-items: start;
+          flex-direction: column;
+          gap: 15px;
+        }
+        .section-head h2,
+        h2 {
+          font-size: 35px;
+        }
+        .section-head p {
+          font-size: 13px;
+        }
+        .section-head > a {
+          font-size: 12px;
+        }
+        .tabs {
+          gap: 8px;
+          margin: 23px 0;
+        }
+        .tab {
+          font-size: 11px;
+          padding: 9px 12px;
+        }
+        .menu-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .dish-photo {
+          height: 245px;
+        }
+        .dish h3 {
+          min-height: 0;
+          font-size: 23px;
+        }
+        .dish p {
+          min-height: 0;
+          font-size: 13px;
+        }
+        .dish-body {
+          padding: 22px;
+        }
+        .dish-bottom {
+          margin-top: 20px;
+        }
+        .story {
+          padding: 50px 0;
+        }
+        .story-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .story-image img {
+          height: 350px;
+        }
+        .story-copy h2 {
+          font-size: 38px;
+        }
+        .ambiance {
+          grid-template-columns: 1fr;
+          margin-top: 55px;
+          gap: 23px;
+        }
+        .ambiance img {
+          height: 240px;
+        }
+        .reservation {
+          padding: 50px 0;
+        }
+        .reservation h2 {
+          font-size: 39px;
+        }
+        .reservation form {
+          padding: 23px 20px;
+        }
+        .form-grid {
+          gap: 14px;
+        }
+        .form-grid label {
+          font-size: 11px;
+        }
+        input,
+        select,
+        textarea {
+          font-size: 16px;
+          padding: 10px 8px;
+        }
+        .reviews {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          margin-top: 30px;
+        }
+        .review blockquote {
+          font-size: 22px;
+        }
+        .press {
+          gap: 25px;
+          flex-wrap: wrap;
+        }
+        .press > span {
+          width: 100%;
+          text-align: center;
+        }
+        .press strong {
+          font-size: 18px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 30px;
+        }
+        .footer-grid > div:first-child {
+          grid-column: 1/-1;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          gap: 8px;
+          padding-bottom: 45px;
+        }
+        .toast {
+          bottom: 85px;
+          white-space: nowrap;
+        }
+        .cart-trigger {
+          font-size: 12px;
+          padding: 12px 20px;
+          bottom: 17px;
+          right: 17px;
+        }
+        .menu-note {
+          font-size: 11px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *:before,
+        *:after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      .brand small {
+        font-family: Inter, sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+      }
+      .recommend,
+      .diet,
+      .trust-inner span,
+      .image-caption small,
+      .press small {
+        font-size: 11px;
+      }
+      .story-image > span {
+        background: var(--wine);
+        padding: 8px 12px;
+        border-radius: 3px;
+        right: 24px;
+        font-size: 17px;
+        text-shadow: none;
+      }
+      .image-caption small {
+        letter-spacing: 0;
+      }
+      .footer-bottom,
+      .demo-label {
+        font-size: 11px;
+      }
+      .qty button {
+        width: 36px;
+        height: 36px;
+      }
+      .add {
+        min-height: 40px;
+      }
+      .menu-toggle {
+        min-width: 44px;
+        min-height: 44px;
+      }
+      .brand-name {
+        font-family: "Playfair Display", serif;
+      }
+      .brand small {
+        max-width: 270px;
+      }
+      .hero-photo > img {
+        filter: saturate(0.8);
+      }
+      @media (max-width: 560px) {
+        .brand small {
+          font-size: 9px;
+          letter-spacing: 0;
+        }
+        .header .brand small {
+          max-width: 220px;
+        }
+        .image-caption small {
+          font-size: 10px;
+        }
+        .form-grid label {
+          font-size: 12px;
+        }
+        .trust-inner span {
+          font-size: 11px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid > div:first-child {
+          grid-column: auto;
+        }
+      }
+      @media (max-width: 560px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .full {
+          grid-column: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg style="display: none" aria-hidden="true">
+      <symbol id="logo" viewBox="0 0 50 55">
+        <path
+          d="M7 27h36c-1 13-9 19-18 19S9 40 7 27Z M18 47h14 M24 25 37 8c3-4 8 0 5 4L30 26 M13 21c-7-7 4-8 0-15 M21 20c-6-6 5-8 1-16 M8 31h34"
+        />
+        <path d="M28 17c-8-3-13-2-15 1" stroke="#D97706" />
+      </symbol>
+      <symbol id="leaf" viewBox="0 0 24 24">
+        <path d="M20 3C8 2 1 9 7 17c8 6 15-1 13-14ZM4 21 16 9" />
+      </symbol>
+      <symbol id="flame" viewBox="0 0 24 24">
+        <path
+          d="M13 2c2 7 8 9 7 14a8 8 0 0 1-16 0c0-3 2-5 4-7 0 4 2 5 3 4 3-3 1-7 2-11Z"
+        />
+      </symbol>
+      <symbol id="shield" viewBox="0 0 24 24">
+        <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z m-4 9 3 3 5-6" />
+      </symbol>
+      <symbol id="phone" viewBox="0 0 24 24">
+        <path d="m6 3 4 5-3 3c2 3 3 4 6 6l3-3 5 4c-3 8-20-9-15-15Z" />
+      </symbol>
+      <symbol id="bag" viewBox="0 0 24 24">
+        <path d="M5 7h14l1 14H4L5 7ZM8 8V6a4 4 0 0 1 8 0v2" />
+      </symbol>
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <path d="M4 5h16v16H4ZM4 10h16M8 3v4m8-4v4" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" />
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6Z" />
+      </symbol>
+    </svg>
+    <header class="header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#home" aria-label="The Spice Sutra home"
+          ><svg><use href="#logo" /></svg>
+          <div class="brand-name">
+            The Spice Sutra<small>Heirloom recipes, contemporary soul</small>
+          </div></a
+        >
+        <nav class="nav" id="navigation" aria-label="Main navigation">
+          <a href="#home">Home</a><a href="#story">Our Story</a
+          ><a href="#menu">Chef’s Menu</a><a href="#ambiance">Ambiance</a
+          ><a href="#reservations">Reservations</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a class="phone" href="#contact"
+            ><svg><use href="#phone" /></svg>Contact us</a
+          ><a class="btn pill" href="#reservations">Reserve a Table</a
+          ><button
+            class="menu-toggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navigation"
+          >
+            <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="home">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1>
+              Centuries of Heritage,<br /><em>Served at<br />Your Table.</em>
+            </h1>
+            <p>
+              Experience slow-simmered dum curries, clay-oven tandoor
+              specialties, and artisanal mithai crafted with pure desi ghee and
+              hand-pounded mountain spices.
+            </p>
+            <div class="hero-ctas">
+              <a href="#menu" class="btn">Explore the Menu</a
+              ><a href="#reservations" class="btn secondary"
+                ><svg><use href="#calendar" /></svg>Book a Table</a
+              >
+            </div>
+            <div class="hero-rating">
+              <span class="stars" aria-label="5 stars">★★★★★</span
+              ><strong>4.9 on Google</strong><span class="rating-divider"></span
+              ><span class="muted">1,400+ happy diners*</span>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <img
+              src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=90"
+              alt="Fragrant dum biryani with golden basmati rice and aromatic spices"
+              fetchpriority="high"
+            />
+            <div class="seal">SLOW COOKED<br />WITH LOVE<br />ALWAYS</div>
+            <div class="image-caption">
+              <div>
+                <strong>Awadhi Dum Gosht Biryani</strong
+                ><small>ROYAL ROOTS. UNFORGETTABLE FLAVOUR.</small>
+              </div>
+              <span class="price">₹560</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="trust">
+        <div class="wrap trust-inner">
+          <span
+            ><svg><use href="#leaf" /></svg>Pure Desi Ghee</span
+          ><span class="ornament">✧</span
+          ><span
+            ><svg><use href="#flame" /></svg>Slow-Cooked, Never Rushed</span
+          ><span class="ornament">✧</span
+          ><span
+            ><svg><use href="#leaf" /></svg>Single-Origin Indian Spices</span
+          ><span class="ornament">✧</span
+          ><span
+            ><svg><use href="#shield" /></svg>FSSAI Certified*</span
+          >
+        </div>
+      </div>
+      <section class="section" id="menu">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>A little tradition. A lot of flavour.</h2>
+              <p class="muted">
+                From the glow of our tandoor to the heart of your table.
+              </p>
+            </div>
+            <a href="#reservations">Made for sharing. Book your table.</a>
+          </div>
+          <div class="tabs" role="group" aria-label="Filter menu">
+            <button class="tab" data-category="All" aria-pressed="true">
+              All Dishes</button
+            ><button class="tab" data-category="Starters" aria-pressed="false">
+              Starters & Tandoor</button
+            ><button class="tab" data-category="Curries" aria-pressed="false">
+              Royal Curries & Biryani</button
+            ><button class="tab" data-category="Breads" aria-pressed="false">
+              Breads & Accompaniments</button
+            ><button class="tab" data-category="Desserts" aria-pressed="false">
+              Desserts
+            </button>
+          </div>
+          <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+          <p class="menu-note">
+            Thoughtfully sourced. Freshly prepared. Always made with heart. ·
+            Prices in INR. Photography illustrates serving styles.
+          </p>
+        </div>
+      </section>
+      <section class="story" id="story">
+        <div class="wrap story-grid">
+          <div class="story-image">
+            <img
+              src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1000&q=85"
+              alt="A colourful collection of whole Indian spices and hand-ground spice powders"
+              loading="lazy"
+            /><span>Good food begins long before the kitchen.</span>
+          </div>
+          <div class="story-copy">
+            <h2>
+              Some recipes aren’t written.<br /><em>They’re inherited.</em>
+            </h2>
+            <p>
+              Our story begins in family kitchens, where recipes were measured
+              in handfuls and patience was the most important ingredient. At The
+              Spice Sutra, we carry that tradition to every plate.
+            </p>
+            <p>
+              From single-origin, GI-tagged spices sourced in Kerala to 100%
+              cold-pressed oils and pure desi ghee, every ingredient has a
+              purpose. Our spices are ground in small batches on a stone
+              silbatta, releasing their warmth just before they meet the flame.
+            </p>
+            <blockquote>
+              “We don’t reinvent our roots.<br />We give them a beautiful place
+              at the table.”
+            </blockquote>
+            <div class="story-signature">
+              <svg><use href="#logo" /></svg>
+              <div>
+                <strong>From our kitchen, with love</strong
+                ><span class="muted">The Spice Sutra culinary team</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="ambiance">
+        <div class="ambiance">
+          <div>
+            <h2>Stay a little longer.</h2>
+            <p>
+              Warm lights, intimate corners, and the gentle clink of glasses. A
+              setting for unhurried conversations, family celebrations, and one
+              more helping.
+            </p>
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85"
+            alt="Warm, softly lit dining room with timber tables and welcoming seating"
+            loading="lazy"
+          />
+        </div>
+      </section>
+      <section class="reservation" id="reservations" style="margin-top: 85px">
+        <div class="wrap reserve-grid">
+          <div class="reserve-copy">
+            <h2>Your table.<br />Our warmest welcome.</h2>
+            <p class="intro">
+              A quiet dinner for two or a gathering of your favourite people.
+              Make a little room for a memorable meal.
+            </p>
+            <div class="hours">
+              <strong>We’re saving you a seat</strong>
+              <div><span>Lunch</span><span>12:00 PM – 3:30 PM</span></div>
+              <div><span>Dinner</span><span>7:00 PM – 11:30 PM</span></div>
+              <p style="margin-top: 20px; color: #e0c5c5; font-size: 12px">
+                Jain-friendly and gluten-free preparations available.<br />Please
+                let us know what makes you feel at home.
+              </p>
+            </div>
+          </div>
+          <form id="reservation-form">
+            <div class="form-grid">
+              <label
+                >Date<input
+                  type="date"
+                  name="date"
+                  id="reservation-date"
+                  required /></label
+              ><label
+                >Time<select name="time" id="reservation-time" required>
+                  <option value="">Choose a time</option>
+                  <optgroup label="Lunch">
+                    <option>12:00 PM</option>
+                    <option>12:30 PM</option>
+                    <option>1:00 PM</option>
+                    <option>1:30 PM</option>
+                    <option>2:00 PM</option>
+                    <option>2:30 PM</option>
+                  </optgroup>
+                  <optgroup label="Dinner">
+                    <option>7:00 PM</option>
+                    <option>7:30 PM</option>
+                    <option>8:00 PM</option>
+                    <option>8:30 PM</option>
+                    <option>9:00 PM</option>
+                    <option>9:30 PM</option>
+                    <option>10:00 PM</option>
+                  </optgroup>
+                </select></label
+              ><label
+                >Number of guests<select name="guests" required>
+                  <option>1 guest</option>
+                  <option selected>2 guests</option>
+                  <option>3 guests</option>
+                  <option>4 guests</option>
+                  <option>5 guests</option>
+                  <option>6 guests</option>
+                  <option>7 guests</option>
+                  <option>8+ guests</option>
+                </select></label
+              ><label
+                >Dietary preference<select name="diet">
+                  <option>Standard</option>
+                  <option>Pure Veg</option>
+                  <option>Jain Friendly</option>
+                  <option>Gluten Free</option>
+                </select></label
+              ><label
+                >Full name<input
+                  name="name"
+                  autocomplete="name"
+                  placeholder="Your full name"
+                  required
+                  minlength="2"
+                  maxlength="80" /></label
+              ><label
+                >Phone number (+91)<input
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel-national"
+                  placeholder="10-digit mobile number"
+                  required
+                  pattern="[6-9][0-9]{9}"
+                  title="Enter a valid 10-digit Indian mobile number beginning with 6, 7, 8 or 9"
+                  maxlength="10" /></label
+              ><label class="full"
+                >Special requests <span class="sr-only">optional</span
+                ><textarea
+                  name="requests"
+                  placeholder="A celebration, an allergy, a favourite corner…"
+                  maxlength="500"
+                ></textarea></label
+              ><button type="submit" class="btn full">
+                Request My Reservation
+              </button>
+            </div>
+            <p class="form-note">
+              Your request is sent to our team. Your table is reserved only
+              after staff confirmation.
+            </p>
+            <div
+              id="reservation-result"
+              class="form-result"
+              role="status"
+              hidden
+            ></div>
+          </form>
+        </div>
+      </section>
+      <section class="section">
+        <div class="wrap">
+          <div class="review-head">
+            <h2>Good food. Beautiful memories.</h2>
+            <p class="muted">A little love from around the table.</p>
+          </div>
+          <div class="reviews">
+            <article class="review">
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+              <blockquote>
+                “The murgh makhani took me straight back to Old Delhi. Rich,
+                smoky, and so comforting. We wiped the bowl clean with that
+                garlic naan.”
+              </blockquote>
+              <cite>Illustrative diner review · A taste of home</cite>
+            </article>
+            <article class="review">
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+              <blockquote>
+                “The biryani arrived fragrant and piping hot. Every grain was
+                perfect, and the service was wonderfully quick without ever
+                feeling rushed.”
+              </blockquote>
+              <cite>Illustrative diner review · A new favourite</cite>
+            </article>
+            <article class="review">
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+              <blockquote>
+                “They made our family celebration feel so personal. The
+                Jain-friendly options were thoughtful, and the shahi tukda was
+                the perfect finale.”
+              </blockquote>
+              <cite>Illustrative diner review · A special evening</cite>
+            </article>
+          </div>
+          <div class="press">
+            <span>ON THE MENU, IN THE SPOTLIGHT*</span
+            ><strong>FOOD & WINE<small>INDIA</small></strong
+            ><strong>Times Food Awards<small>WINNER · 2024</small></strong>
+          </div>
+          <p class="demo-label">
+            *Concept website: ratings, certifications, press mentions and awards
+            are supplied sample claims, pending verification.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="#home"
+              ><svg><use href="#logo" /></svg>
+              <div class="brand-name">
+                The Spice Sutra<small
+                  >Heirloom recipes, contemporary soul</small
+                >
+              </div></a
+            >
+            <p>
+              Rooted in tradition. Made for today.<br />We look forward to
+              welcoming you.
+            </p>
+            <div class="footer-links">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener"
+                >Instagram</a
+              ><a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener"
+                >Facebook</a
+              >
+            </div>
+          </div>
+          <div>
+            <h3>Find your way to us</h3>
+            <p>Restaurant address and hotline<br />will be announced here.</p>
+            <a
+              style="
+                font-size: 12px;
+                color: var(--wine);
+                text-decoration: underline;
+              "
+              href="https://www.google.com/maps/search/?api=1&query=The+Spice+Sutra"
+              target="_blank"
+              rel="noopener"
+              >Search on Google Maps</a
+            >
+            <p style="font-size: 11px">
+              Location and social profiles are placeholders.
+            </p>
+            <p style="font-size: 11px">
+              Food photography: Unsplash. Shahi tukda:
+              <a
+                href="https://khaana.com/recipes/shahi-tukda.html"
+                target="_blank"
+                rel="noopener"
+                >Rodrick rajive lal</a
+              >,
+              <a
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                target="_blank"
+                rel="noopener"
+                >CC BY-SA 4.0</a
+              >.
+            </p>
+          </div>
+          <div>
+            <h3>A time for every appetite</h3>
+            <p>Lunch · 12:00 PM – 3:30 PM<br />Dinner · 7:00 PM – 11:30 PM</p>
+            <a
+              href="#reservations"
+              class="btn secondary"
+              style="font-size: 12px; padding: 8px 15px"
+              >Make a Reservation</a
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span
+            >© <span id="year">2026</span> The Spice Sutra. All rights
+            reserved.</span
+          ><span
+            >Allergen note: our kitchen handles nuts, dairy, gluten and sesame.
+            Please inform us of any allergies.</span
+          >
+        </div>
+      </div>
+    </footer>
+    <button
+      class="btn pill cart-trigger"
+      id="cart-open"
+      hidden
+      aria-controls="cart-panel"
+    >
+      <svg><use href="#bag" /></svg>Your Order <span id="cart-count">0</span>
+    </button>
+    <div class="overlay" id="cart-overlay" hidden></div>
+    <aside
+      class="cart-panel"
+      id="cart-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-heading"
+      hidden
+    >
+      <div class="cart-top">
+        <h2 id="cart-heading">A feast in the making</h2>
+        <button class="close" id="cart-close" aria-label="Close order">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="cart-total">
+        <span>Subtotal</span><span id="cart-total">₹0</span>
+      </div>
+      <form id="order-form" style="display: grid; gap: 14px">
+        <label
+          >Full name<input
+            name="name"
+            autocomplete="name"
+            required
+            minlength="2"
+            maxlength="80"
+            placeholder="Your full name"
+        /></label>
+        <label
+          >Phone number (+91)<input
+            name="phone"
+            type="tel"
+            autocomplete="tel-national"
+            required
+            pattern="[6-9][0-9]{9}"
+            maxlength="10"
+            placeholder="10-digit mobile number"
+        /></label>
+        <label
+          >Allergies or special requests<textarea
+            name="notes"
+            maxlength="500"
+            placeholder="Anything our kitchen should know?"
+          ></textarea>
+        </label>
+        <button type="submit" class="btn" id="checkout">
+          Request Pickup Order
+        </button>
+      </form>
+      <p>
+        Pickup only · Pay at the restaurant. Staff will confirm availability and
+        the final total, including any applicable taxes, before preparing your
+        order.
+      </p>
+      <div class="form-result" id="order-result" role="status" hidden></div>
+    </aside>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script>
+      const dishes = [
+        {
+          id: 1,
+          name: "Amritsari Paneer Tikka",
+          price: 340,
+          cat: "Starters",
+          veg: true,
+          rec: "FROM THE TANDOOR",
+          img: "photo-1567188040759-fb8a883dc6d8",
+          alt: "Golden paneer tikka with charred edges and vibrant spices",
+          desc: "Hand-pressed cottage cheese marinated in ajwain, hung curd, and roasted gram flour.",
+        },
+        {
+          id: 2,
+          name: "Old Delhi Murgh Makhani",
+          price: 480,
+          cat: "Curries",
+          veg: false,
+          rec: "CHEF’S FAVOURITE",
+          img: "photo-1603894584373-5ac82b2ae398",
+          alt: "Rich Indian chicken curry in a warm tomato and butter gravy",
+          desc: "Char-grilled tandoori chicken in a silky vine-ripened tomato and slow-churned butter gravy.",
+        },
+        {
+          id: 3,
+          name: "Awadhi Dum Gosht Biryani",
+          price: 560,
+          cat: "Curries",
+          veg: false,
+          rec: "THE SIGNATURE",
+          img: "photo-1563379091339-03b21ab4a4f8",
+          alt: "Aromatic biryani with saffron-coloured long-grain basmati rice",
+          desc: "Basmati aged two years, tender goat shoulder, and saffron milk, sealed in clay purdah.",
+        },
+        {
+          id: 4,
+          name: "Dal Sutra",
+          price: 320,
+          cat: "Curries",
+          veg: true,
+          rec: "24 HOURS OF PATIENCE",
+          img: "photo-1708782340380-536df8cf6784",
+          alt: "Slow-cooked Indian lentil curry with a creamy finish",
+          desc: "Black lentils slow-cooked overnight over glowing charcoal with churned butter and fenugreek.",
+        },
+        {
+          id: 5,
+          name: "Truffle Garlic Butter Naan",
+          price: 140,
+          cat: "Breads",
+          veg: true,
+          rec: "A PERFECT COMPANION",
+          img: "photo-1655979284091-eea0e93405ee",
+          alt: "Freshly baked Indian flatbread served alongside curry",
+          desc: "Crisp, bubbly clay-oven bread brushed with roasted garlic, truffle, and aromatic herb butter.",
+        },
+        {
+          id: 6,
+          name: "Kesar Pista Shahi Tukda",
+          price: 240,
+          cat: "Desserts",
+          veg: true,
+          rec: "A SWEET FINISH",
+          img: "assets/shahi-tukda.jpg",
+          alt: "Traditional shahi tukda topped with creamy rabri and silver leaf",
+          desc: "Golden brioche in saffron rabri, finished with 24k edible gold leaf and slivered pistachios.",
+        },
+      ];
+      const money = (n) => "₹" + n.toLocaleString("en-IN");
+      let cart = {};
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem("spice-sutra-cart") || "{}",
+        );
+        for (const d of dishes)
+          if (
+            Number.isInteger(saved[d.id]) &&
+            saved[d.id] > 0 &&
+            saved[d.id] <= 30
+          )
+            cart[d.id] = saved[d.id];
+      } catch {}
+      function renderMenu(category = "All") {
+        document.querySelector("#menu-grid").innerHTML = dishes
+          .filter((d) => category === "All" || d.cat === category)
+          .map(
+            (d) =>
+              `<article class="dish"><div class="dish-photo"><img src="${d.img.startsWith("assets/") ? d.img : "https://images.unsplash.com/" + d.img + "?auto=format&fit=crop&w=700&q=85"}" alt="${d.alt}" loading="lazy"><span class="recommend">${d.rec}</span></div><div class="dish-body"><span class="diet ${d.veg ? "" : "nonveg"}"><i aria-hidden="true"></i>${d.veg ? "Vegetarian" : "Non-vegetarian"}</span><h3>${d.name}</h3><p>${d.desc}</p><div class="dish-bottom"><strong>${money(d.price)}</strong><button class="add" data-add="${d.id}" aria-label="Add ${d.name} to order">Add to Order <span aria-hidden="true">+</span></button></div></div></article>`,
+          )
+          .join("");
+      }
+      let toastTimer;
+      function toast(message) {
+        const t = document.querySelector("#toast");
+        t.textContent = message;
+        t.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => (t.hidden = true), 2600);
+      }
+      function renderCart() {
+        try {
+          localStorage.setItem("spice-sutra-cart", JSON.stringify(cart));
+        } catch {}
+        const count = Object.values(cart).reduce((a, b) => a + b, 0);
+        document.querySelector("#cart-count").textContent = count;
+        document.querySelector("#cart-open").hidden = !count;
+        document.querySelector("#cart-items").innerHTML = count
+          ? dishes
+              .filter((d) => cart[d.id])
+              .map(
+                (d) =>
+                  `<div class="cart-row"><img src="${d.img.startsWith("assets/") ? d.img : "https://images.unsplash.com/" + d.img + "?auto=format&fit=crop&w=140&q=75"}" alt=""><div><h3>${d.name}</h3><p>${money(d.price * cart[d.id])}</p><div class="qty"><button data-change="${d.id}" data-step="-1" aria-label="Remove one ${d.name}">−</button><span>${cart[d.id]}</span><button data-change="${d.id}" data-step="1" aria-label="Add one ${d.name}" ${cart[d.id] >= 30 ? "disabled" : ""}>+</button></div></div></div>`,
+              )
+              .join("")
+          : '<p style="padding:30px 0">Your table is waiting for a little flavour. Explore our menu to start your order.</p>';
+        document.querySelector("#cart-total").textContent = money(
+          dishes.reduce((s, d) => s + d.price * (cart[d.id] || 0), 0),
+        );
+        document.querySelector("#checkout").disabled = !count;
+        document.querySelector("#order-result").hidden = true;
+      }
+      document.querySelector(".tabs").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-category]");
+        if (!b) return;
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
+        renderMenu(b.dataset.category);
+      });
+      document.querySelector("#menu-grid").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-add]");
+        if (!b) return;
+        const id = Number(b.dataset.add);
+        if ((cart[id] || 0) >= 30) {
+          toast("Maximum 30 portions per dish.");
+          return;
+        }
+        cart[id] = (cart[id] || 0) + 1;
+        renderCart();
+        toast(dishes.find((d) => d.id === id).name + " added");
+      });
+      const panel = document.querySelector("#cart-panel");
+      let previousFocus;
+      function toggleCart(open) {
+        if (open) previousFocus = document.activeElement;
+        panel.hidden = !open;
+        document.querySelector("#cart-overlay").hidden = !open;
+        document.body.style.overflow = open ? "hidden" : "";
+        if (open) document.querySelector("#cart-close").focus();
+        else if (previousFocus && !previousFocus.hidden) previousFocus.focus();
+        else document.querySelector(".tab").focus();
+      }
+      document.querySelector("#cart-open").onclick = () => toggleCart(true);
+      document.querySelector("#cart-close").onclick = () => toggleCart(false);
+      document.querySelector("#cart-overlay").onclick = () => toggleCart(false);
+      document.addEventListener("keydown", (e) => {
+        if (panel.hidden) return;
+        if (e.key === "Escape") toggleCart(false);
+        if (e.key === "Tab") {
+          const f = [
+            ...panel.querySelectorAll(
+              "button:not([disabled]),a[href],input:not([disabled]),textarea:not([disabled])",
+            ),
+          ];
+          const first = f[0],
+            last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+      document.querySelector("#cart-items").onclick = (e) => {
+        const b = e.target.closest("[data-change]");
+        if (!b || orderBusy) return;
+        cart[b.dataset.change] += Number(b.dataset.step);
+        if (cart[b.dataset.change] <= 0) delete cart[b.dataset.change];
+        const id = b.dataset.change,
+          step = b.dataset.step;
+        renderCart();
+        const next =
+          document.querySelector(
+            `[data-change="${id}"][data-step="${step}"]:not([disabled])`,
+          ) ||
+          document.querySelector(`[data-change="${id}"]:not([disabled])`) ||
+          document.querySelector("#cart-close");
+        next.focus();
+      };
+      let orderBusy = false;
+      const pendingKeys = {};
+      async function sendRequest(path, payload) {
+        const fingerprint = Array.from(
+          new Uint8Array(
+            await crypto.subtle.digest(
+              "SHA-256",
+              new TextEncoder().encode(JSON.stringify(payload)),
+            ),
+          ),
+        )
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+        const storageKey = "spice-sutra-request-" + path;
+        let pending = pendingKeys[path];
+        try {
+          pending = JSON.parse(sessionStorage.getItem(storageKey)) || pending;
+        } catch {}
+        if (!pending || pending.fingerprint !== fingerprint)
+          pending = { fingerprint, key: crypto.randomUUID() };
+        pendingKeys[path] = pending;
+        try {
+          sessionStorage.setItem(storageKey, JSON.stringify(pending));
+        } catch {}
+        let response;
+        try {
+          response = await fetch("/api/" + path, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Idempotency-Key": pending.key,
+            },
+            body: JSON.stringify(payload),
+            signal: AbortSignal.timeout(20000),
+          });
+        } catch {
+          throw new Error(
+            "Connection interrupted. Please retry with the same details; your request will not be duplicated.",
+          );
+        }
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error(
+            "Booking service is unavailable. Please try again later.",
+          );
+        }
+        if (!response.ok)
+          throw new Error(
+            result.fields?.[0]?.message ||
+              result.error ||
+              "Unable to send your request. Please retry.",
+          );
+        // Keep the key until the details change, including across a page reload.
+        return result;
+      }
+      function showResult(element, message, isError = false) {
+        element.textContent = message;
+        element.hidden = false;
+        element.style.background = isError ? "#f9e4e2" : "";
+        element.style.color = isError ? "#75251d" : "";
+      }
+      document.querySelector("#order-form").onsubmit = async (e) => {
+        e.preventDefault();
+        if (orderBusy || !Object.keys(cart).length) return;
+        const form = e.currentTarget,
+          data = new FormData(form),
+          button = document.querySelector("#checkout"),
+          result = document.querySelector("#order-result");
+        const payload = {
+          name: String(data.get("name")).trim(),
+          phone: String(data.get("phone")),
+          notes: String(data.get("notes")),
+          items: Object.entries(cart).map(([id, quantity]) => ({
+            id: Number(id),
+            quantity,
+          })),
+        };
+        orderBusy = true;
+        button.disabled = true;
+        button.textContent = "Sending your order…";
+        result.hidden = true;
+        const controls = [...form.querySelectorAll("input,textarea")];
+        controls.forEach((c) => (c.disabled = true));
+        try {
+          const receipt = await sendRequest("orders", payload);
+          cart = {};
+          renderCart();
+          form.reset();
+          showResult(
+            result,
+            `Pickup request received. Reference: ${receipt.id}. Subtotal: ${money(receipt.subtotal)}. Status: ${receipt.status}. Please wait for staff confirmation before collecting. No payment has been taken.`,
+          );
+          result.tabIndex = -1;
+          result.focus();
+        } catch (error) {
+          showResult(result, error.message, true);
+        } finally {
+          orderBusy = false;
+          controls.forEach((c) => (c.disabled = false));
+          button.disabled = !Object.keys(cart).length;
+          button.textContent = "Request Pickup Order";
+        }
+      };
+      const dateInput = document.querySelector("#reservation-date");
+      const indiaToday = () =>
+        new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Kolkata",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }).format(new Date());
+      dateInput.min = indiaToday();
+      dateInput.addEventListener("input", () =>
+        dateInput.setCustomValidity(""),
+      );
+      document.querySelector("#reservation-form").onsubmit = async (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const data = new FormData(form);
+        const date = data.get("date");
+        if (date < indiaToday()) {
+          dateInput.setCustomValidity("Please choose today or a future date.");
+          dateInput.reportValidity();
+          return;
+        }
+        const [clock, ampm] = data.get("time").split(" ");
+        let [hour, minute] = clock.split(":").map(Number);
+        hour = (hour % 12) + (ampm === "PM" ? 12 : 0);
+        if (
+          new Date(
+            `${date}T${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:00+05:30`,
+          ) <= new Date()
+        ) {
+          document
+            .querySelector("#reservation-time")
+            .setCustomValidity(
+              "This time has passed. Please choose a later time.",
+            );
+          document.querySelector("#reservation-time").reportValidity();
+          return;
+        }
+        const name = String(data.get("name")).trim();
+        if (name.length < 2) {
+          form.elements.name.setCustomValidity("Please enter your full name.");
+          form.elements.name.reportValidity();
+          return;
+        }
+        const r = document.querySelector("#reservation-result");
+        const button = form.querySelector("button[type=submit]");
+        if (button.disabled) return;
+        const payload = {
+          name,
+          phone: String(data.get("phone")),
+          date,
+          time: String(data.get("time")),
+          guests: parseInt(data.get("guests"), 10),
+          diet: String(data.get("diet")),
+          requests: String(data.get("requests")),
+        };
+        button.disabled = true;
+        button.textContent = "Sending your request…";
+        r.hidden = true;
+        const controls = [...form.querySelectorAll("input,select,textarea")];
+        controls.forEach((c) => (c.disabled = true));
+        try {
+          const receipt = await sendRequest("reservations", payload);
+          showResult(
+            r,
+            `Thank you, ${name}. Your reservation request has been received. Reference: ${receipt.id}. Status: ${receipt.status}. Our team must confirm your table; this is not yet a confirmed booking.`,
+          );
+          form.reset();
+        } catch (error) {
+          showResult(r, error.message, true);
+        } finally {
+          controls.forEach((c) => (c.disabled = false));
+          button.disabled = false;
+          button.textContent = "Request My Reservation";
+        }
+        r.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+      document.querySelector("#reservation-time").onchange = (e) =>
+        e.target.setCustomValidity("");
+      document.querySelector("[name=name]").oninput = (e) =>
+        e.target.setCustomValidity("");
+      dateInput.addEventListener("change", () =>
+        document.querySelector("#reservation-time").setCustomValidity(""),
+      );
+      const menuToggle = document.querySelector(".menu-toggle");
+      menuToggle.onclick = () => {
+        const open = document.querySelector(".nav").classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", open);
+        menuToggle.setAttribute(
+          "aria-label",
+          open ? "Close navigation" : "Open navigation",
+        );
+      };
+      document.querySelectorAll(".nav a").forEach(
+        (a) =>
+          (a.onclick = () => {
+            document.querySelector(".nav").classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          }),
+      );
+      document.querySelector("#year").textContent = new Date().getFullYear();
+      renderMenu();
+      renderCart();
+      fetch("/api/menu")
+        .then((r) => {
+          if (!r.ok) throw new Error();
+          return r.json();
+        })
+        .then(({ items }) => {
+          items.forEach((item) => {
+            const dish = dishes.find((d) => d.id === item.id);
+            if (dish) dish.price = item.price;
+          });
+          renderMenu(
+            document.querySelector('.tab[aria-pressed="true"]').dataset
+              .category,
+          );
+          renderCart();
+        })
+        .catch(() => {});
+    </script>
+  </body>
+</html>
