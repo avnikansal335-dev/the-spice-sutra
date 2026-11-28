@@ -1671,12 +1671,12 @@
                   maxlength="500"
                 ></textarea></label
               ><button type="submit" class="btn full">
-                Request My Reservation
+                  Preview Reservation Request
               </button>
             </div>
             <p class="form-note">
-              Your request is sent to our team. Your table is reserved only
-              after staff confirmation.
+                Demo site only. Reservation details are not sent and no table is
+                booked.
             </p>
             <div
               id="reservation-result"
@@ -1874,13 +1874,12 @@
           ></textarea>
         </label>
         <button type="submit" class="btn" id="checkout">
-          Request Pickup Order
+          Preview Pickup Order
         </button>
       </form>
       <p>
-        Pickup only · Pay at the restaurant. Staff will confirm availability and
-        the final total, including any applicable taxes, before preparing your
-        order.
+        Demo site only. Pickup details are not sent, no order is placed, and no
+        payment is taken.
       </p>
       <div class="form-result" id="order-result" role="status" hidden></div>
     </aside>
@@ -2077,110 +2076,22 @@
           document.querySelector("#cart-close");
         next.focus();
       };
-      let orderBusy = false;
-      const pendingKeys = {};
-      async function sendRequest(path, payload) {
-        const fingerprint = Array.from(
-          new Uint8Array(
-            await crypto.subtle.digest(
-              "SHA-256",
-              new TextEncoder().encode(JSON.stringify(payload)),
-            ),
-          ),
-        )
-          .map((b) => b.toString(16).padStart(2, "0"))
-          .join("");
-        const storageKey = "spice-sutra-request-" + path;
-        let pending = pendingKeys[path];
-        try {
-          pending = JSON.parse(sessionStorage.getItem(storageKey)) || pending;
-        } catch {}
-        if (!pending || pending.fingerprint !== fingerprint)
-          pending = { fingerprint, key: crypto.randomUUID() };
-        pendingKeys[path] = pending;
-        try {
-          sessionStorage.setItem(storageKey, JSON.stringify(pending));
-        } catch {}
-        let response;
-        try {
-          response = await fetch("/api/" + path, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Idempotency-Key": pending.key,
-            },
-            body: JSON.stringify(payload),
-            signal: AbortSignal.timeout(20000),
-          });
-        } catch {
-          throw new Error(
-            "Connection interrupted. Please retry with the same details; your request will not be duplicated.",
-          );
-        }
-        let result;
-        try {
-          result = await response.json();
-        } catch {
-          throw new Error(
-            "Booking service is unavailable. Please try again later.",
-          );
-        }
-        if (!response.ok)
-          throw new Error(
-            result.fields?.[0]?.message ||
-              result.error ||
-              "Unable to send your request. Please retry.",
-          );
-        // Keep the key until the details change, including across a page reload.
-        return result;
-      }
-      function showResult(element, message, isError = false) {
+      function showDemoNotice(element, message) {
         element.textContent = message;
         element.hidden = false;
-        element.style.background = isError ? "#f9e4e2" : "";
-        element.style.color = isError ? "#75251d" : "";
+        element.style.background = "#fff7e6";
+        element.style.color = "#6f4a00";
       }
-      document.querySelector("#order-form").onsubmit = async (e) => {
+      document.querySelector("#order-form").onsubmit = (e) => {
         e.preventDefault();
-        if (orderBusy || !Object.keys(cart).length) return;
-        const form = e.currentTarget,
-          data = new FormData(form),
-          button = document.querySelector("#checkout"),
-          result = document.querySelector("#order-result");
-        const payload = {
-          name: String(data.get("name")).trim(),
-          phone: String(data.get("phone")),
-          notes: String(data.get("notes")),
-          items: Object.entries(cart).map(([id, quantity]) => ({
-            id: Number(id),
-            quantity,
-          })),
-        };
-        orderBusy = true;
-        button.disabled = true;
-        button.textContent = "Sending your order…";
-        result.hidden = true;
-        const controls = [...form.querySelectorAll("input,textarea")];
-        controls.forEach((c) => (c.disabled = true));
-        try {
-          const receipt = await sendRequest("orders", payload);
-          cart = {};
-          renderCart();
-          form.reset();
-          showResult(
-            result,
-            `Pickup request received. Reference: ${receipt.id}. Subtotal: ${money(receipt.subtotal)}. Status: ${receipt.status}. Please wait for staff confirmation before collecting. No payment has been taken.`,
-          );
-          result.tabIndex = -1;
-          result.focus();
-        } catch (error) {
-          showResult(result, error.message, true);
-        } finally {
-          orderBusy = false;
-          controls.forEach((c) => (c.disabled = false));
-          button.disabled = !Object.keys(cart).length;
-          button.textContent = "Request Pickup Order";
-        }
+        if (!Object.keys(cart).length) return;
+        const result = document.querySelector("#order-result");
+        showDemoNotice(
+          result,
+          "Demo preview only: your details were not sent. No order was placed and no payment was taken.",
+        );
+        result.tabIndex = -1;
+        result.focus();
       };
       const dateInput = document.querySelector("#reservation-date");
       const indiaToday = () =>
@@ -2194,7 +2105,7 @@
       dateInput.addEventListener("input", () =>
         dateInput.setCustomValidity(""),
       );
-      document.querySelector("#reservation-form").onsubmit = async (e) => {
+      document.querySelector("#reservation-form").onsubmit = (e) => {
         e.preventDefault();
         const form = e.currentTarget;
         const data = new FormData(form);
@@ -2227,36 +2138,12 @@
           return;
         }
         const r = document.querySelector("#reservation-result");
-        const button = form.querySelector("button[type=submit]");
-        if (button.disabled) return;
-        const payload = {
-          name,
-          phone: String(data.get("phone")),
-          date,
-          time: String(data.get("time")),
-          guests: parseInt(data.get("guests"), 10),
-          diet: String(data.get("diet")),
-          requests: String(data.get("requests")),
-        };
-        button.disabled = true;
-        button.textContent = "Sending your request…";
-        r.hidden = true;
-        const controls = [...form.querySelectorAll("input,select,textarea")];
-        controls.forEach((c) => (c.disabled = true));
-        try {
-          const receipt = await sendRequest("reservations", payload);
-          showResult(
-            r,
-            `Thank you, ${name}. Your reservation request has been received. Reference: ${receipt.id}. Status: ${receipt.status}. Our team must confirm your table; this is not yet a confirmed booking.`,
-          );
-          form.reset();
-        } catch (error) {
-          showResult(r, error.message, true);
-        } finally {
-          controls.forEach((c) => (c.disabled = false));
-          button.disabled = false;
-          button.textContent = "Request My Reservation";
-        }
+        showDemoNotice(
+          r,
+          "Demo preview only: your details were not sent. No reservation was made.",
+        );
+        r.tabIndex = -1;
+        r.focus();
         r.scrollIntoView({ behavior: "smooth", block: "nearest" });
       };
       document.querySelector("#reservation-time").onchange = (e) =>
@@ -2285,23 +2172,6 @@
       document.querySelector("#year").textContent = new Date().getFullYear();
       renderMenu();
       renderCart();
-      fetch("/api/menu")
-        .then((r) => {
-          if (!r.ok) throw new Error();
-          return r.json();
-        })
-        .then(({ items }) => {
-          items.forEach((item) => {
-            const dish = dishes.find((d) => d.id === item.id);
-            if (dish) dish.price = item.price;
-          });
-          renderMenu(
-            document.querySelector('.tab[aria-pressed="true"]').dataset
-              .category,
-          );
-          renderCart();
-        })
-        .catch(() => {});
     </script>
   </body>
 </html>
